@@ -117,6 +117,12 @@
   .persona .p-label{font-weight:800;font-size:.84rem;color:var(--ink-2);align-self:center;white-space:nowrap}
   .p-chip{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font-weight:700;font-size:.85rem;min-height:40px}
   .p-chip[aria-pressed="true"]{background:var(--green-dark);border-color:var(--green-dark);color:#fff}
+  /* per-user home view note + shuffle control, under the Shopping for switcher */
+  .view-note{display:flex;align-items:center;gap:10px;margin-top:9px}
+  .view-note .vn-txt{font-size:.78rem;font-weight:700;color:var(--ink-2);line-height:1.35;flex:1;min-width:0}
+  .view-note .vn-txt b{color:var(--green-dark)}
+  .shuffle-btn{flex:none;border:1.5px solid var(--green-dark);color:var(--green-dark);background:#fff;border-radius:999px;padding:7px 13px;font-weight:800;font-size:.78rem;min-height:38px}
+  .shuffle-btn:active{background:var(--soft-2)}
 
   /* ---------- categories ---------- */
   .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px 12px}
@@ -266,7 +272,7 @@
   .scrim.open{opacity:1;pointer-events:auto}
   .sheet{position:fixed;bottom:0;left:50%;transform:translate(-50%,106%);width:min(430px,100%);max-height:90dvh;background:#fff;z-index:70;border-radius:24px 24px 0 0;display:flex;flex-direction:column;transition:transform .32s ease;overflow:hidden}
   .sheet.open{transform:translate(-50%,0)}
-  @media (prefers-reduced-motion: reduce){.sheet,.scrim,.switch::after,.basket-bar{transition:none}}
+  @media (prefers-reduced-motion: reduce){.sheet,.scrim,.switch::after{transition:none}}
   .sheet header{display:flex;align-items:flex-start;justify-content:space-between;padding:18px 20px 10px;gap:10px}
   .sheet header h2{margin:0;font-size:1.22rem;font-weight:800}
   .sheet header .s-sub{color:var(--ink-2);font-size:.8rem;font-weight:600}
@@ -326,9 +332,8 @@
   .placed-wrap h2{font-size:1.55rem;font-weight:800;margin:0 0 8px}
   .placed-wrap p{color:var(--ink-2);font-weight:600;margin:0 auto 22px;max-width:300px}
 
-  /* ---------- basket bar / nav / toast ---------- */
-  /* floating View Cart pill, centred above the bottom nav */
-  .basket-bar{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);width:auto;min-width:230px;max-width:calc(100% - 48px);background:var(--green-dark);color:#fff;border-radius:999px;padding:11px 20px;display:none;align-items:center;justify-content:space-between;gap:18px;z-index:55;box-shadow:0 14px 34px rgba(27,94,32,.4);text-align:left}
+  /* ---------- basket bar / nav ---------- */
+  /* basket is opened from the header View Basket chip — no floating pill */
   /* All (grid) shortcut + mic button in the search bar */
   .all-chip{display:flex;align-items:center;gap:6px;background:var(--soft);border:1.5px solid var(--line);border-radius:11px;padding:0 12px;min-height:44px;font-weight:800;font-size:.82rem;color:var(--green-dark);flex:none}
   .mic-btn{flex:none;width:36px;height:36px;min-height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14)}
@@ -341,19 +346,12 @@
   .dialog-card .d-row{display:flex;gap:10px}
   .dialog-card .d-row button{flex:1;border-radius:12px;min-height:48px;font-weight:800}
   .dialog-scrim{position:absolute;inset:0;background:rgba(14,30,14,.55)}
-  .basket-bar.show{display:flex;animation:barUp .28s ease}
-  @keyframes barUp{from{transform:translate(-50%,16px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
-  .basket-bar .bb-t{font-weight:800;line-height:1.25}
-  .basket-bar .bb-s{font-size:.78rem;font-weight:600;opacity:.85}
-  .basket-bar .bb-cta{font-weight:800;white-space:nowrap}
   .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);z-index:50;padding-bottom:env(safe-area-inset-bottom)}
   .bottom-nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 9px;color:#8FA48D;font-weight:600;font-size:.76rem;min-height:62px;justify-content:center;position:relative}
   .bottom-nav button.active{color:var(--green-dark)}
   .bottom-nav button.active::before{content:"";position:absolute;top:0;width:34px;height:3.5px;border-radius:0 0 6px 6px;background:var(--green-dark)}
   .nav-badge{position:absolute;top:2px;margin-left:30px;background:var(--green-dark);color:#fff;font-size:.63rem;font-weight:800;min-width:17px;height:17px;border-radius:99px;display:none;place-items:center;padding:0 4px}
   .nav-badge.show{display:grid}
-  .toast{position:fixed;left:50%;bottom:156px;transform:translate(-50%,90px);opacity:0;visibility:hidden;background:var(--ink);color:#fff;font-weight:700;font-size:.88rem;border-radius:999px;padding:11px 20px;z-index:90;transition:transform .3s,opacity .3s,visibility 0s .3s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.3)}
-  .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .3s,opacity .3s}
   .c-chips{display:flex;gap:8px;overflow-x:auto;padding:12px 18px 4px;scrollbar-width:none}
   .c-chips::-webkit-scrollbar{display:none}
   .c-chip{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font-weight:700;font-size:.85rem;min-height:40px;color:var(--ink)}
@@ -420,15 +418,16 @@
      The header is static / in-flow, so it moves with the content,
      disappears as you scroll down, and returns only at the very top. */
   .app-header{position:static;box-shadow:none}
-  /* stacked one-page checkout (Flipkart-style) */
-  .co-section{margin-bottom:18px}
+  /* Flipkart-style step checkout: ONE step per screen — Order Summary,
+     then Address, then Payment. Only the current step is rendered;
+     Next / Back swap the whole screen, never stack sections. */
+  .co-section{margin-bottom:18px;animation:coIn .26s ease}
+  @keyframes coIn{from{transform:translateX(34px);opacity:.3}to{transform:translateX(0);opacity:1}}
+  @media (prefers-reduced-motion: reduce){.co-section{animation:none}}
   .co-sec-head{display:flex;align-items:center;gap:10px;margin:0 0 10px}
   .co-sec-num{width:30px;height:30px;border-radius:50%;background:var(--green-dark);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.9rem;flex:none}
   .co-sec-head h3{margin:0;font-size:1.05rem;font-weight:800}
   .co-sec-status{margin-left:auto;font-size:.74rem;font-weight:800;color:var(--green-dark);background:var(--soft-2);border-radius:999px;padding:4px 10px;white-space:nowrap}
-  .co-section.locked{opacity:.62}
-  .co-section.locked .co-sec-num{background:#B9CBB2}
-  .co-locked-box{background:var(--soft);border:1.5px dashed var(--line);border-radius:16px;padding:16px;font-weight:600;color:var(--ink-2);font-size:.9rem}
   .co-next{width:100%;background:var(--green-dark);color:#fff;border-radius:13px;font-weight:800;font-size:1rem;min-height:52px;margin-top:4px}
   .service-strip{display:flex;gap:8px;overflow-x:auto;padding:8px 18px 2px;scrollbar-width:none}
   .service-strip::-webkit-scrollbar{display:none}
@@ -441,6 +440,17 @@
   .login-tabs{display:flex;background:var(--soft);border-radius:12px;padding:4px;gap:4px;margin-bottom:12px}
   .login-tabs button{flex:1;border-radius:9px;font-weight:800;padding:10px;min-height:44px;color:var(--ink-2)}
   .login-tabs button[aria-pressed="true"]{background:var(--green-dark);color:#fff}
+  /* --- What's on your mind: big circular photo tiles ---
+     Each tile is the category's real embedded photo in a circle, name below.
+     The source photos carry a caption band along the bottom, so the img is
+     rendered 139% tall, top-anchored, inside the round overflow-hidden
+     circle: the visible window is the photo itself, the band is cropped
+     out below the circle — exactly like the app screenshots. */
+  .mind-tile{flex:0 0 96px;text-align:center;padding:2px 0 4px;background:none;border:0;-webkit-tap-highlight-color:transparent}
+  .mind-circle{display:block;width:88px;height:88px;margin:0 auto;border-radius:50%;overflow:hidden;background:var(--soft);border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line),0 4px 12px rgba(27,94,32,.12)}
+  .mind-circle img{width:100%;height:139%;max-width:none;object-fit:cover;object-position:center top;display:block}
+  .mind-label{display:block;margin-top:8px;font-weight:700;font-size:.84rem;line-height:1.25;color:var(--ink)}
+  .mind-tile:active .mind-circle{transform:scale(.96)}
   /* --- dark mode (Profile switch) --- */
   html[data-theme="dark"]{--ink:#EDF4E9;--ink-2:#AEC4A8;--line:#334A30;--soft:#1D2D1B;--soft-2:#273D23;--card:#172416;color-scheme:dark}
   html[data-theme="dark"] body{background:#0C150B}
@@ -473,8 +483,6 @@
     .bottom-nav{position:static;transform:none;width:100%;flex:none}
     .scrim,.dialog-wrap{position:absolute}
     .sheet{position:absolute;width:100%;max-height:94%}
-    .basket-bar,.toast{position:absolute}
-    .toast{max-width:calc(100% - 32px)}
   }
 </style>
 </head>
@@ -521,24 +529,23 @@
       <div class="dots" id="heroDots" role="group" aria-label="Choose banner"></div>
       <button class="car-btn" id="heroNext" type="button" aria-label="Next banner"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
     </div>
-    <div class="service-strip" role="group" aria-label="Shop by service">
-      <button type="button" data-filter-cat="fresh" data-filter-label="Yunido Minutes · Veg & Fruits"><b>⚡ Minutes</b> · 10–30 mins</button>
-      <button type="button" data-filter-cat="staples" data-filter-label="Groceries · Atta, Rice & Dal"><b>Groceries</b> · Staples</button>
-      <button type="button" data-filter-cat="fashion" data-filter-label="Fashion & Beauty"><b>Fashion</b> · Beauty</button>
-      <button type="button" data-filter-cat="snacks" data-filter-label="Snacks & Premium"><b>Premium</b> · Snacks</button>
-    </div>
-
-    <div class="persona" role="group" aria-label="Personalise your home">
-      <span class="p-label">Shopping for</span>
-      <span id="personaChips" style="display:contents"></span>
-    </div>
-
-    <section aria-labelledby="mind-h">
-      <div class="sec-head pad"><div><h2 id="mind-h">What's on your mind?</h2><div class="sub">Tap a craving — full list opens like the app</div></div></div>
-      <div class="h-scroll" id="mindRow"></div>
+    <section class="pad" aria-labelledby="pick-h" data-home-sec="picks">
+      <div class="sec-head">
+        <div><h2 id="pick-h">My Smart Basket</h2><div class="sub" id="pickSub">Based on what shoppers like you buy</div></div>
+      </div>
+      <div class="p-grid" id="pickGrid"></div>
     </section>
 
-    <section class="pad" aria-labelledby="cat-h">
+    <section class="pad" aria-labelledby="best-h" data-home-sec="trending">
+      <div class="sec-head">
+        <div><h2 id="best-h">Trending Now</h2><div class="sub" id="resultLine">From 20,000+ products · Amul, Aashirvaad, Fresho &amp; more</div></div>
+      </div>
+      <div class="p-grid" id="grid"></div>
+      <div class="empty-note" id="emptyState">No matches here. Try “milk”, “tomato” or “atta”.</div>
+      <button class="view-all" id="viewAllBtn" type="button" style="display:none">View More</button>
+    </section>
+
+    <section class="pad" aria-labelledby="cat-h" data-home-sec="cats">
       <div class="sec-head">
         <h2 id="cat-h">Shop by category</h2>
         <span style="display:flex;gap:8px;align-items:center">
@@ -552,7 +559,28 @@
       <div class="cat-grid" id="homeCats"></div>
     </section>
 
-    <section class="pad" aria-labelledby="mode-h">
+    <section aria-labelledby="mind-h" data-home-sec="mind">
+      <div class="sec-head pad"><div><h2 id="mind-h">What's on your mind?</h2><div class="sub">Tap a craving — full list opens like the app</div></div></div>
+      <div class="h-scroll" id="mindRow"></div>
+    </section>
+
+    <div class="service-strip" role="group" aria-label="Shop by service">
+      <button type="button" data-filter-cat="fresh" data-filter-label="Yunido Minutes · Veg & Fruits"><b>⚡ Minutes</b> · 10–30 mins</button>
+      <button type="button" data-filter-cat="staples" data-filter-label="Groceries · Atta, Rice & Dal"><b>Groceries</b> · Staples</button>
+      <button type="button" data-filter-cat="fashion" data-filter-label="Fashion & Beauty"><b>Fashion</b> · Beauty</button>
+      <button type="button" data-filter-cat="snacks" data-filter-label="Snacks & Premium"><b>Premium</b> · Snacks</button>
+    </div>
+
+    <div class="persona" role="group" aria-label="Personalise your home">
+      <span class="p-label">Shopping for</span>
+      <span id="personaChips" style="display:contents"></span>
+    </div>
+    <div class="view-note pad">
+      <span class="vn-txt" id="viewNote">Your home view is personalised for you.</span>
+      <button class="shuffle-btn" id="shuffleViewBtn" type="button">Shuffle my view</button>
+    </div>
+
+    <section class="pad" aria-labelledby="mode-h" data-home-sec="mode">
       <div class="sec-head"><h2 id="mode-h">How fast?</h2></div>
       <div class="seg" role="group" aria-label="Delivery speed">
         <button type="button" id="modeQuick" aria-pressed="true">⚡ Quick · 10–30 mins</button>
@@ -567,23 +595,7 @@
       <p class="mode-note" id="modeNote">Quick delivery is open only within 5 km of Jadupur — most orders reach you in 10–12 minutes, and always within 30 minutes.</p>
     </section>
 
-    <section class="pad" aria-labelledby="pick-h">
-      <div class="sec-head">
-        <div><h2 id="pick-h">My Smart Basket</h2><div class="sub" id="pickSub">Based on what shoppers like you buy</div></div>
-      </div>
-      <div class="p-grid" id="pickGrid"></div>
-    </section>
-
-    <section class="pad" aria-labelledby="best-h">
-      <div class="sec-head">
-        <div><h2 id="best-h">Trending Now</h2><div class="sub" id="resultLine">From 20,000+ products · Amul, Aashirvaad, Fresho &amp; more</div></div>
-      </div>
-      <div class="p-grid" id="grid"></div>
-      <div class="empty-note" id="emptyState">No matches here. Try “milk”, “tomato” or “atta”.</div>
-      <button class="view-all" id="viewAllBtn" type="button" style="display:none">View More</button>
-    </section>
-
-    <section class="pad" aria-labelledby="deal-h" style="background:var(--soft);padding-top:6px;padding-bottom:20px;margin-top:26px">
+    <section class="pad" data-home-sec="deals" aria-labelledby="deal-h" style="background:var(--soft);padding-top:6px;padding-bottom:20px;margin-top:26px">
       <div class="sec-head">
         <div><h2 id="deal-h">Mega Savings · Up to 50% OFF</h2><div class="sub" id="countdown">Refreshing at midnight…</div></div>
         <span style="background:var(--green-dark);color:#fff;font-weight:800;font-size:.74rem;border-radius:999px;padding:6px 12px">SAVE BIG</span>
@@ -591,44 +603,44 @@
       <div class="p-grid" id="dealGrid"></div>
     </section>
 
-    <section class="pad" aria-labelledby="new-h">
+    <section class="pad" aria-labelledby="new-h" data-home-sec="new">
       <div class="sec-head">
         <div><h2 id="new-h">New Arrival</h2><div class="sub">Just stocked in Jadupur — local chanachur, nimki &amp; more</div></div>
       </div>
       <div class="p-grid" id="newGrid"></div>
     </section>
 
-    <section aria-labelledby="fresh-h">
+    <section aria-labelledby="fresh-h" data-home-sec="fresh">
       <div class="sec-head pad"><div><h2 id="fresh-h">Fresh Today · Fruits at Best Price</h2><div class="sub">Farm-fresh this morning, from fresho!</div></div></div>
       <div class="h-scroll" id="freshRow"></div>
     </section>
 
-    <section aria-labelledby="daily-h">
+    <section aria-labelledby="daily-h" data-home-sec="daily">
       <div class="sec-head pad"><div><h2 id="daily-h">Daily Essentials</h2><div class="sub">Atta, rice, dal, milk &amp; eggs — restocked daily</div></div></div>
       <div class="h-scroll" id="dailyRow"></div>
     </section>
 
-    <section aria-labelledby="hc-h">
+    <section aria-labelledby="hc-h" data-home-sec="homecare">
       <div class="sec-head pad"><div><h2 id="hc-h">Personal Care / Home Care</h2><div class="sub">Soaps, detergents, toothpaste &amp; daily care</div></div></div>
       <div class="h-scroll" id="homeCareRow"></div>
     </section>
 
-    <section aria-labelledby="viewed-h" id="viewedSection" style="display:none">
+    <section aria-labelledby="viewed-h" data-home-sec="viewed" id="viewedSection" style="display:none">
       <div class="sec-head pad"><div><h2 id="viewed-h">Recently viewed</h2><div class="sub">Pick up where you left off</div></div></div>
       <div class="h-scroll" id="viewedRow"></div>
     </section>
 
-    <section aria-labelledby="freq-h">
+    <section aria-labelledby="freq-h" data-home-sec="freq">
       <div class="sec-head pad"><div><h2 id="freq-h">Frequently bought</h2><div class="sub">From your past orders — reorder in one tap</div></div></div>
       <div class="h-scroll" id="freqRow"></div>
     </section>
 
-    <section aria-labelledby="snack-h">
+    <section aria-labelledby="snack-h" data-home-sec="snacks">
       <div class="sec-head pad"><div><h2 id="snack-h">Snacks Store</h2><div class="sub">Maggi, Lay's, Kurkure, Britannia &amp; more</div></div></div>
       <div class="h-scroll" id="snackRow"></div>
     </section>
 
-    <section class="pad" aria-labelledby="excl-h">
+    <section class="pad" aria-labelledby="excl-h" data-home-sec="excl">
       <div class="sec-head"><div><h2 id="excl-h">Yunido Exclusives</h2><div class="sub">Only on Yunido</div></div></div>
       <div class="excl-row">
         <button type="button" data-filter-cat="staples" data-filter-label="Yunido Royal">Yunido Royal<span>Atta, rice &amp; grains</span></button>
@@ -639,7 +651,7 @@
 
     
 
-    <section class="pad" aria-labelledby="brand-h">
+    <section class="pad" aria-labelledby="brand-h" data-home-sec="brands">
       <div class="sec-head"><h2 id="brand-h">Brand Store</h2></div>
       <div class="brands"><span>Amul</span><span>Aashirvaad</span><span>Fresho</span><span>Tata Sampann</span><span>Himalaya</span><span>Cadbury</span><span>Horlicks</span><span>Nivea</span><span>Lakmé</span><span>Pedigree</span></div>
       <p class="fineprint"><strong>Yunido.</strong> Your online grocery supermarket — 20,000+ products: farm-fresh fruits &amp; vegetables, atta, rice &amp; dal, snacks, beverages, personal care, home &amp; baby care, pet care, frozen, meat &amp; fish, organic &amp; gourmet. Concept preview: prices are illustrative and no real order is placed or payment taken.</p>
@@ -863,12 +875,6 @@
     <section class="pad" id="pageBody" style="margin-top:8px"></section>
   </main>
 
-  <!-- ===== Floating View Cart pill ===== -->
-  <button class="basket-bar" id="basketBar" type="button">
-    <span><span class="bb-t" id="bbTotal">₹0</span><br><span class="bb-s" id="bbCount">0 items</span></span>
-    <span class="bb-cta">View Cart →</span>
-  </button>
-
   <!-- ===== Logout confirm dialog ===== -->
   <div class="dialog-wrap" id="logoutDialog" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
     <div class="dialog-scrim" data-logout-cancel></div>
@@ -886,7 +892,7 @@
 
   <!-- ===== Basket sheet ===== -->
   <aside class="sheet" id="basketSheet" aria-label="Your basket" aria-hidden="true">
-    <header><div><h2>Your basket</h2><div class="s-sub" id="sheetMode">Quick delivery · 10–30 mins</div></div><button class="icon-btn" type="button" data-close aria-label="Close basket">✕</button></header>
+    <header><button class="back-btn" type="button" data-close aria-label="Back"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12h-15"/><path d="m10.5 5.5-6.5 6.5 6.5 6.5"/></svg></button><div style="flex:1;min-width:0"><h2>Your basket</h2><div class="s-sub" id="sheetMode">Quick delivery · 10–30 mins</div></div></header>
     <div class="freebar"><span id="freeText">Add ₹499 for free delivery</span><div class="track"><div class="fill" id="freeFill"></div></div></div>
     <div class="sheet-body" id="cartItems"><div class="cart-empty">Your basket is empty.<br>Add something fresh to get started.</div></div>
     <div class="sheet-foot">
@@ -1022,7 +1028,6 @@
     </button>
   </nav>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
 <script>
@@ -1203,11 +1208,82 @@ var COMPLETED = [
   {id:"YN1021", date:"24 Nov", items:["atta","ketchup"], total:156, pay:"Card", address:"Home · Jadupur, West Bengal", rated:0}
 ];
 
+/* ================= per-user home variant =================
+   Every visitor is assigned their OWN home showcase the first time they
+   open Yunido: a random seed is drawn once for this device/browser and
+   saved locally, so the same user always comes back to the same view,
+   while another user (another phone / browser profile) draws a
+   different seed — a different hero banner first, a different
+   "Shopping for" persona and a different order of the Home rows.
+   Tapping a "Shopping for" chip re-routes the home to that persona's
+   layout and saves the choice; "Shuffle my view" draws a fresh seed. */
+var VARIANT_KEY = "yunido_home_variant_v1";
+function loadVariant(){
+  try{
+    var raw = localStorage.getItem(VARIANT_KEY);
+    if(raw){ var v = JSON.parse(raw); if(v && typeof v.seed === "number") return v; }
+  }catch(e){}
+  return null;
+}
+function saveVariant(){
+  try{ localStorage.setItem(VARIANT_KEY, JSON.stringify({seed:userSeed, persona:state.persona, heroStart:heroStart})); }catch(e){}
+}
+/* deterministic PRNG from a seed, so a user's layout is stable */
+function seededRand(seed){
+  var s = seed % 2147483647; if(s <= 0) s += 2147483646;
+  return function(){ s = s * 16807 % 2147483647; return (s - 1) / 2147483646; };
+}
+function seededShuffle(list, seed){
+  var out = list.slice(), rnd = seededRand(seed);
+  for(var i = out.length - 1; i > 0; i--){ var j = Math.floor(rnd() * (i + 1)); var tmp = out[i]; out[i] = out[j]; out[j] = tmp; }
+  return out;
+}
+/* each persona leads with its own hero banner and its own row order;
+   the tail of the order is shuffled with the user's seed, so even two
+   users on the same persona don't get an identical home */
+var PERSONA_HERO = {family:2, healthy:0, "baby-pet":4, budget:1};
+var PERSONA_ORDER = {
+  family:   ["picks","trending","cats","mind","mode","daily","deals","fresh","homecare","snacks","new","freq","viewed","excl","brands"],
+  healthy:  ["picks","trending","cats","mind","mode","fresh","daily","snacks","deals","new","homecare","freq","viewed","excl","brands"],
+  "baby-pet":["picks","trending","cats","mind","mode","homecare","daily","fresh","deals","snacks","new","freq","viewed","excl","brands"],
+  budget:   ["picks","trending","cats","mind","mode","deals","daily","fresh","snacks","new","homecare","freq","viewed","excl","brands"]
+};
+var savedVariant = loadVariant();
+var userSeed = savedVariant ? savedVariant.seed : (Math.floor(Math.random() * 900000) + 10000);
+var heroStart = (savedVariant && typeof savedVariant.heroStart === "number") ? savedVariant.heroStart % BANNERS.length : userSeed % BANNERS.length;
+function variantPersona(){
+  if(savedVariant && savedVariant.persona){
+    for(var i = 0; i < PERSONAS.length; i++) if(PERSONAS[i].id === savedVariant.persona) return savedVariant.persona;
+  }
+  return PERSONAS[userSeed % PERSONAS.length].id;
+}
+function homeSectionOrder(){
+  var base = (PERSONA_ORDER[state.persona] || PERSONA_ORDER.family).slice();
+  var head = base.slice(0, 5), tail = seededShuffle(base.slice(5), userSeed + 7);
+  return head.concat(tail);
+}
+function applySectionOrder(){
+  var home = document.getElementById("view-home"); if(!home) return;
+  var byKey = {};
+  home.querySelectorAll("[data-home-sec]").forEach(function(sec){ byKey[sec.getAttribute("data-home-sec")] = sec; });
+  homeSectionOrder().forEach(function(key){ if(byKey[key]) home.appendChild(byKey[key]); });
+  /* The three option rows stay together lower on Home, right before
+     How fast?: (a) Minutes / Groceries service pills, (b) the Shopping
+     for persona switcher + its view note, then (c) How fast? itself. */
+  var modeSec = byKey["mode"];
+  var svc = home.querySelector(".service-strip");
+  var per = home.querySelector(".persona");
+  var note = home.querySelector(".view-note");
+  if(modeSec && svc) home.insertBefore(svc, modeSec);
+  if(modeSec && per) home.insertBefore(per, modeSec);
+  if(modeSec && note) home.insertBefore(note, modeSec);
+}
+function viewCode(){ return "V" + userSeed.toString(36).toUpperCase(); }
+
 /* ================= state ================= */
-var seed = (new Date().getDate() + new Date().getHours()) % PERSONAS.length;
 var state = {
   view:"home", cat:"all", q:"", expanded:false,
-  persona: PERSONAS[seed].id,
+  persona: variantPersona(),
   mode:"quick", slot:"Today, 4–6 pm", pay:"UPI",
   ordersTab:"completed", promo:null,
   tfa:{otp:true, auth:false}, notif:true,
@@ -1286,26 +1362,32 @@ function catMatches(p){
   return cats.indexOf(p.cat) !== -1;
 }
 function renderHome(){
-  /* hero: "Vegetables & Fruits" always leads (as in the preview); the following banners rotate by seed */
-  var rest = BANNERS.map(function(_,i){ return i; }).slice(1);
-  var rotated = rest.map(function(_,i){ return rest[(i + seed) % rest.length]; });
-  var order = [0].concat(rotated);
+  /* hero: THIS user's lead banner goes first; the rest follow in this
+     user's own seeded order, so no two users see the same carousel */
+  var rest = BANNERS.map(function(_,i){ return i; }).filter(function(i){ return i !== heroStart; });
+  var order = [heroStart].concat(seededShuffle(rest, userSeed + 31));
   document.getElementById("carousel").innerHTML = order.map(function(i){
     var b = BANNERS[i];
     return '<button class="hero-card '+b.cls+'" type="button" data-hero-cat="'+b.cat+'"><span class="hero-txt"><span class="h-big">'+b.title+'</span><span class="h-sub">'+b.sub+'</span><span class="shop-now">Shop Now →</span></span><img src="'+b.img+'" alt="'+b.alt+'" loading="lazy"></button>';
   }).join("");
   document.getElementById("heroDots").innerHTML = BANNERS.map(function(_,i){ return '<i class="'+(i===0?'on':'')+'" data-dot="'+i+'"></i>'; }).join("");
-  /* persona chips */
+  var car = document.getElementById("carousel"); if(car) car.scrollLeft = 0;
+  if(typeof heroIdx !== "undefined") heroIdx = 0;
+  /* persona chips — the "Shopping for" switcher */
   document.getElementById("personaChips").innerHTML = PERSONAS.map(function(x){
     return '<button class="p-chip" type="button" data-persona="'+x.id+'" aria-pressed="'+(state.persona===x.id?'true':'false')+'">'+x.label+'</button>';
   }).join("");
+  var personaNow = PERSONAS.filter(function(x){ return x.id===state.persona; })[0] || PERSONAS[0];
+  var note = document.getElementById("viewNote");
+  if(note) note.innerHTML = "Your home view <b>" + viewCode() + "</b> · set for <b>" + personaNow.label + "</b> — your banners &amp; rows, saved on this device.";
   renderPicks(); renderProducts(); renderFresh(); renderDaily(); renderSnacks(); renderHomeCare(); renderViewed(); renderFreq(); renderOffers(); renderMind(); renderNew();
+  /* re-route the home rows into this user's / persona's order */
+  applySectionOrder();
 }
 function renderMind(){
   var box = document.getElementById("mindRow"); if(!box) return;
-  var cols = ["#2E7D32","#EF6C00","#6A1B9A","#00838F","#C62828","#4527A0","#AD1457","#4E342E","#00695C","#283593"];
-  box.innerHTML = HOME_CATS.map(function(c,i){
-    return '<button type="button" data-filter-cat="'+c.key+'" data-filter-label="'+c.label+'" style="flex:0 0 74px;text-align:center;padding:0"><span style="width:64px;height:64px;border-radius:50%;background:'+cols[i%cols.length]+';color:#fff;display:grid;place-items:center;margin:0 auto;font-weight:800;font-size:1.3rem" aria-hidden="true">'+c.label.charAt(0)+'</span><span style="display:block;margin-top:6px;font-weight:700;font-size:.7rem;line-height:1.25;color:var(--ink)">'+c.label+'</span></button>';
+  box.innerHTML = HOME_CATS.map(function(c){
+    return '<button type="button" class="mind-tile" data-filter-cat="'+c.key+'" data-filter-label="'+c.label+'" aria-label="'+c.label+'"><span class="mind-circle"><img src="'+c.img+'" alt="'+c.alt+'" loading="eager" decoding="async"></span><span class="mind-label">'+c.label+'</span></button>';
   }).join("");
 }
 /* ===== One deduplicated catalog, partitioned across Home sections =====
@@ -1448,10 +1530,6 @@ function renderCart(){
   var chip = document.getElementById("basketChip");
   chip.classList.toggle("show", t.items > 0);
   document.getElementById("basketChipText").textContent = t.items + (t.items===1?" item":" items") + " · " + inr(t.grand);
-  var bar = document.getElementById("basketBar");
-  bar.classList.toggle("show", t.items > 0 && state.view !== "checkout" && state.view !== "placed");
-  document.getElementById("bbTotal").textContent = inr(t.grand);
-  document.getElementById("bbCount").textContent = t.items + (t.items===1?" item":" items") + (t.delivery===0 && t.items>0 ? " · free delivery" : "");
   document.getElementById("sheetMode").textContent = modeText();
   var box = document.getElementById("cartItems"), ids = Object.keys(cart);
   box.innerHTML = ids.length === 0
@@ -1507,8 +1585,8 @@ function renderList(){
   }).join("");
 }
 function toggleSave(id){
-  if(saved[id]){ delete saved[id]; toast(byId(id).name + " removed from your Shopping List"); }
-  else { saved[id] = 1; toast(byId(id).name + " saved to your Shopping List"); }
+  if(saved[id]){ delete saved[id]; void 0; }
+  else { saved[id] = 1; void 0; }
   renderList(); syncControls();
 }
 
@@ -1586,14 +1664,6 @@ scrim.addEventListener("click", closeSheets);
 document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeSheets(); });
 document.querySelectorAll("[data-close]").forEach(function(b){ b.addEventListener("click", closeSheets); });
 
-/* ================= toast ================= */
-var toastTimer = null;
-function toast(msg){
-  var el = document.getElementById("toast");
-  el.textContent = msg; el.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2300);
-}
 
 /* ================= views ================= */
 /* Scroll back to the top of the app: the window on a real phone, or the
@@ -1625,17 +1695,17 @@ document.addEventListener("click", function(e){
   var heart = e.target.closest("[data-heart]");
   if(heart){ toggleSave(heart.getAttribute("data-heart")); return; }
   var ntf = e.target.closest("[data-notify]");
-  if(ntf){ var nid = ntf.getAttribute("data-notify"); if(!notified[nid]){ notified[nid] = true; toast("We'll notify you when " + byId(nid).name + " is back in stock"); pushNotif("Stock alert set", byId(nid).name + " — we'll tell you the moment it is back in Jadupur."); syncControls(); } else toast("You are already on the notify list for " + byId(nid).name); return; }
+  if(ntf){ var nid = ntf.getAttribute("data-notify"); if(!notified[nid]){ notified[nid] = true; void 0; pushNotif("Stock alert set", byId(nid).name + " — we'll tell you the moment it is back in Jadupur."); syncControls(); } else void 0; return; }
   var vr = e.target.closest("[data-var]");
   if(vr){ var parts = vr.getAttribute("data-var").split(":"); selVar[parts[0]] = parseInt(parts[1],10); renderHome(); renderCatList(); if(state.view === "catlist") renderCatGrid(); syncControls(); if(document.getElementById("qvSheet").classList.contains("open")) openQuickView(parts[0]); return; }
   var add = e.target.closest("[data-add]"), inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]");
-  if(add){ var ak = add.getAttribute("data-add"); var p = prodOf(ak); setQty(ak, (cart[ak]||0)+1); toast(p.name + " added to your basket"); return; }
+  if(add){ var ak = add.getAttribute("data-add"); var p = prodOf(ak); setQty(ak, (cart[ak]||0)+1); void 0; return; }
   if(inc){ var i2 = inc.getAttribute("data-inc"); setQty(i2, (cart[i2]||0)+1); return; }
   if(dec){ var i3 = dec.getAttribute("data-dec"); setQty(i3, (cart[i3]||0)-1); return; }
   var linc = e.target.closest("[data-linc]"), ldec = e.target.closest("[data-ldec]"), move = e.target.closest("[data-move]");
   if(linc){ saved[linc.getAttribute("data-linc")]++; renderList(); return; }
   if(ldec){ var id4 = ldec.getAttribute("data-ldec"); saved[id4]--; if(saved[id4]<=0) delete saved[id4]; renderList(); syncControls(); return; }
-  if(move){ var id5 = move.getAttribute("data-move"); var mk = keyOf(byId(id5)); setQty(mk, (cart[mk]||0) + (saved[id5]||1)); toast(byId(id5).name + " moved to your basket"); return; }
+  if(move){ var id5 = move.getAttribute("data-move"); var mk = keyOf(byId(id5)); setQty(mk, (cart[mk]||0) + (saved[id5]||1)); void 0; return; }
   var view = e.target.closest("[data-qv]");
   if(view){ openQuickView(view.getAttribute("data-qv")); return; }
   var tile = e.target.closest("[data-filter-cat]");
@@ -1650,38 +1720,36 @@ document.addEventListener("click", function(e){
     return;
   }
   var persona = e.target.closest("[data-persona]");
-  if(persona){ state.persona = persona.getAttribute("data-persona"); renderHome(); syncControls(); toast("Home personalised for: " + persona.textContent); return; }
+  if(persona){ state.persona = persona.getAttribute("data-persona"); if(typeof PERSONA_HERO[state.persona] === "number") heroStart = PERSONA_HERO[state.persona]; saveVariant(); renderHome(); syncControls(); var hv = document.getElementById("view-home"); if(hv) hv.scrollTop = 0; window.scrollTo(0,0); void 0; return; }
   var offer = e.target.closest("[data-offer]");
   if(offer){
     var code = offer.getAttribute("data-offer");
     state.promo = state.promo === code ? null : code;
     renderOffers(); renderCart();
     if(state.view === "checkout") renderCheckout();
-    toast(state.promo ? code + " applied — savings show in your bill" : code + " removed");
+    void 0;
     return;
   }
   var re = e.target.closest("[data-reorder]");
   if(re){
     var o = findOrder(re.getAttribute("data-reorder"));
-    if(o){ o.items.forEach(function(id){ cart[id] = (cart[id]||0)+1; }); renderCart(); closeSheets(); toast("Order #"+o.id+" added back to your basket"); openSheet("basketSheet"); }
+    if(o){ o.items.forEach(function(id){ cart[id] = (cart[id]||0)+1; }); renderCart(); closeSheets(); void 0; openSheet("basketSheet"); }
     return;
   }
   var rate = e.target.closest("[data-rate]");
   if(rate){ openOrderDetails(rate.getAttribute("data-rate"), true); return; }
   var help = e.target.closest("[data-help]");
-  if(help){ toast("Help for #"+help.getAttribute("data-help")+": call 1860-123-1000, 7 am – 10 pm, for refunds & delivery help."); return; }
+  if(help){ void 0; return; }
   var star = e.target.closest("[data-star]");
   if(star){
     var card = star.closest(".sheet"); var title = document.getElementById("odTitle").textContent.replace("Order #","");
     var o2 = findOrder(title); if(o2){ o2.rated = parseInt(star.getAttribute("data-star"),10); }
     star.parentElement.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on", parseInt(b.getAttribute("data-star"),10) <= parseInt(star.getAttribute("data-star"),10)); });
-    toast("Thanks for rating " + star.getAttribute("data-star") + " stars");
+    void 0;
     return;
   }
   var oc = e.target.closest("[data-order]");
   if(oc && !e.target.closest("button")){ openOrderDetails(oc.getAttribute("data-order"), false); return; }
-  var t = e.target.closest("[data-toast]");
-  if(t) toast(t.getAttribute("data-toast"));
 });
 document.addEventListener("keydown", function(e){
   if(e.key === "Enter" && e.target.matches && e.target.matches("[data-order]")) openOrderDetails(e.target.getAttribute("data-order"), false);
@@ -1728,7 +1796,7 @@ document.getElementById("listBtn").addEventListener("click", function(){ showVie
 document.getElementById("listBack").addEventListener("click", function(){ showView(state.listFrom || "home"); });
 document.getElementById("moveAllBtn").addEventListener("click", function(){
   Object.keys(saved).forEach(function(id){ var k = keyOf(byId(id)); cart[k] = (cart[k]||0) + saved[id]; });
-  renderCart(); toast("Everything moved to your basket"); openSheet("basketSheet");
+  renderCart(); void 0; openSheet("basketSheet");
 });
 /* Logout opens the confirm dialog from the app: Logout Anyway / Keep Login */
 document.getElementById("logoutBtn").addEventListener("click", function(){
@@ -1741,30 +1809,30 @@ document.getElementById("logoutAnywayBtn").addEventListener("click", function(){
   document.getElementById("logoutDialog").classList.remove("open");
   var pn=document.getElementById("profileName"); if(pn) pn.textContent="Guest";
   var av=document.getElementById("profileAvatar"); if(av) av.textContent="G";
-  toast("Logged out — you are browsing as Guest again.");
+  void 0;
 });
 /* Edit Profile + Share App sheets */
 var profileAvatarBtn=document.getElementById("profileAvatar"); if(profileAvatarBtn) profileAvatarBtn.addEventListener("click", function(){ openSheet("editProfileSheet"); });
 document.getElementById("updateProfileBtn").addEventListener("click", function(){
   var n = document.getElementById("epName").value.trim();
   if(n){ document.getElementById("profileName").textContent = n; document.getElementById("profileAvatar").textContent = n.charAt(0).toUpperCase(); }
-  closeSheets(); toast("Profile updated");
+  closeSheets(); void 0;
 });
 document.getElementById("shareAppBtn").addEventListener("click", function(){ openSheet("shareSheet"); });
 document.getElementById("copyShareBtn").addEventListener("click", function(){
   var link = document.getElementById("shareLink").textContent;
-  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(link).then(function(){ toast("Sharing link copied: " + link); }, function(){ toast("Sharing link: " + link); }); }
-  else toast("Sharing link: " + link);
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(link).then(function(){ void 0; }, function(){ void 0; }); }
+  else void 0;
 });
 var delBtn = document.getElementById("deleteAccountBtn");
-if(delBtn) delBtn.addEventListener("click", function(){ toast("Delete Account: in the published app this asks once more, then removes your account, addresses and history."); });
+if(delBtn) delBtn.addEventListener("click", function(){ void 0; });
 function bindSwitch(id, key, onMsg, offMsg){
   var el = document.getElementById(id); if(!el) return;
   el.addEventListener("click", function(){
     var on = this.getAttribute("aria-pressed") !== "true";
     this.setAttribute("aria-pressed", on ? "true" : "false");
     if(key === "notif") state.notif = on;
-    toast(on ? onMsg : offMsg);
+    void 0;
   });
 }
 bindSwitch("notifSwitch","notif","Order notifications are on","Order notifications are off");
@@ -1787,7 +1855,7 @@ document.querySelectorAll("[data-slot]").forEach(function(b){
   b.addEventListener("click", function(){
     state.slot = b.getAttribute("data-slot");
     document.querySelectorAll("[data-slot]").forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
-    renderCart(); toast("Delivery slot set: " + state.slot);
+    renderCart(); void 0;
   });
 });
 
@@ -1796,12 +1864,12 @@ document.getElementById("tabOngoing").addEventListener("click", function(){ stat
 document.getElementById("tabCompleted").addEventListener("click", function(){ state.ordersTab = "completed"; renderOrders(); });
 
 /* ================= basket open / checkout entry ================= */
-document.getElementById("basketBar").addEventListener("click", function(){ openSheet("basketSheet"); });
 document.getElementById("basketChip").addEventListener("click", function(){ openSheet("basketSheet"); });
 document.getElementById("toCheckoutBtn").addEventListener("click", function(){
   closeSheets(); state.coStep = 1; showView("checkout"); renderCheckout();
 });
 document.getElementById("coBack").addEventListener("click", function(){
+  if(state.coStep > 1){ gotoCoStep(state.coStep - 1); return; }
   showView("home"); openSheet("basketSheet");
 });
 document.getElementById("trackBtn").addEventListener("click", function(){ state.ordersTab = "ongoing"; renderOrders(); showView("orders"); });
@@ -1812,11 +1880,11 @@ document.getElementById("trackBtn").addEventListener("click", function(){ state.
    location sheet ever opens, on load or on tap. Browsing is open worldwide;
    the 5 km limit is restated only inside Checkout. */
 document.getElementById("profileAddr").addEventListener("click", function(){
-  toast("Your address is in Jadupur · Kaliachak side, NH-12 — delivery is fixed within 5 km of Jadupur. You can browse from anywhere.");
+  void 0;
 });
 var settingsAddrBtn = document.getElementById("settingsAddr");
 if(settingsAddrBtn) settingsAddrBtn.addEventListener("click", function(){
-  toast("Delivery area is fixed: Jadupur · Kaliachak side, NH-12 · within 5 km only. No location to choose — browse from anywhere.");
+  void 0;
 });
 
 /* ================= hero rotation ================= */
@@ -1829,6 +1897,16 @@ function heroGo(i){
 var heroPrevBtn = document.getElementById("heroPrev"), heroNextBtn = document.getElementById("heroNext");
 if(heroPrevBtn) heroPrevBtn.addEventListener("click", function(){ heroGo(heroIdx - 1); });
 if(heroNextBtn) heroNextBtn.addEventListener("click", function(){ heroGo(heroIdx + 1); });
+/* Shuffle my view: draw a brand-new per-user variant and save it */
+var shuffleBtn = document.getElementById("shuffleViewBtn");
+if(shuffleBtn) shuffleBtn.addEventListener("click", function(){
+  userSeed = Math.floor(Math.random() * 900000) + 10000;
+  state.persona = PERSONAS[userSeed % PERSONAS.length].id;
+  heroStart = userSeed % BANNERS.length;
+  saveVariant(); renderHome(); syncControls();
+  var hv = document.getElementById("view-home"); if(hv) hv.scrollTop = 0; window.scrollTo(0,0);
+  void 0;
+});
 document.getElementById("heroDots").addEventListener("click", function(e){
   var d = e.target.closest("[data-dot]"); if(d) heroGo(parseInt(d.getAttribute("data-dot"),10));
 });
@@ -1850,6 +1928,7 @@ function tick(){
 tick(); setInterval(tick, 1000);
 
 /* ================= init ================= */
+saveVariant(); /* first visit: lock in this user's variant; return visit: keep it */
 renderHome();
 renderList();
 renderOrders();
@@ -1924,42 +2003,49 @@ function coTotalsHTML(){
     + '<div class="row"><span>Delivery</span><span>'+(t.delivery===0 ? "FREE" : inr(t.delivery))+'</span></div>'
     + '<div class="row grand"><span>To pay</span><span>'+inr(t.grand)+'</span></div></div>';
 }
-function coSecHead(n, title, unlocked, done){
-  return '<div class="co-sec-head"><span class="co-sec-num">'+(done ? "✓" : n)+'</span><h3>'+title+'</h3><span class="co-sec-status">'+(done ? "Done" : (unlocked ? "Open" : "Locked"))+'</span></div>';
+function coSecHead(n, title){
+  return '<div class="co-sec-head"><span class="co-sec-num">'+n+'</span><h3>'+title+'</h3><span class="co-sec-status">Step '+n+' of 3</span></div>';
 }
+function gotoCoStep(n){
+  state.coStep = Math.max(1, Math.min(3, n));
+  renderCheckout();
+  var v = document.getElementById("view-checkout");
+  if(v) v.scrollTo({top:0});
+  window.scrollTo({top:0});
+}
+/* Flipkart-style checkout: only ONE step is rendered at a time.
+   Step 1 = Order Summary only, Step 2 = Delivery Address only,
+   Step 3 = Payment only. Next / Back replace the whole screen. */
 function renderCheckout(){
-  var unlocked = state.coStep, t = cartTotals();
-  if(unlocked > 3) unlocked = state.coStep = 3;
-  if(unlocked < 1) unlocked = state.coStep = 1;
-  document.querySelectorAll("#coSteps span").forEach(function(s){
-    var n = parseInt(s.getAttribute("data-step"),10);
-    s.className = n < unlocked ? "done" : (n === unlocked ? "now" : "");
+  var step = state.coStep, t = cartTotals();
+  if(step > 3) step = state.coStep = 3;
+  if(step < 1) step = state.coStep = 1;
+  document.querySelectorAll("#coSteps span").forEach(function(sp){
+    var n = parseInt(sp.getAttribute("data-step"),10);
+    sp.className = n < step ? "done" : (n === step ? "now" : "");
   });
   var body = document.getElementById("coBody"), html = "";
-  /* ---- Section 1: Order summary / items review (always open) ---- */
-  var ids = Object.keys(cart);
-  html += '<section class="co-section" id="coSec1" aria-label="Step 1, order summary">'
-    + coSecHead(1, tr('step1'), true, unlocked > 1)
-    + '<div class="co-card"><h3>Review your items · '+t.items+' items</h3>'
-    + (ids.length ? ids.map(function(id){ var p=prodOf(id); return '<div class="cart-item"><img src="'+p.img+'" alt=""><div><div class="ci-t">'+p.brand+' '+p.name+'</div><div class="ci-s">'+itemWt(id)+' · '+inr(itemPrice(id))+' each</div></div><div class="ci-r"><div class="ci-p">'+inr(itemPrice(id)*cart[id])+'</div><span data-control="'+id+'">'+controlHTML(p, id)+'</span></div></div>'; }).join("") : '<div class="cart-empty">Your basket is empty.</div>')
-    + '<button class="btn-soft" type="button" data-goto="home" style="width:100%;min-height:44px;margin-top:10px">Forgot something? Add more items</button></div>'
-    + '<div class="co-card"><h3>Delivery</h3>'
-    + '<div class="seg" role="group" aria-label="Delivery speed"><button type="button" data-comode="quick" aria-pressed="'+(state.mode==="quick")+'">⚡ Quick · 10–30 mins</button><button type="button" data-comode="slot" aria-pressed="'+(state.mode==="slot")+'">Slot delivery</button></div>'
-    + '<p class="mode-note" style="margin-top:10px"><strong>Delivery area:</strong> only within 5 km of Jadupur · Kaliachak side, along NH-12. You can browse Yunido from anywhere in the world — orders are delivered only inside this 5 km area.</p>'
-    + (state.mode === "slot" ? '<div class="slots show">' + ["Today, 4–6 pm","Today, 6–8 pm","Tomorrow, 7–9 am","Tomorrow, 9–11 am"].map(function(s){ return '<button class="slot" type="button" data-coslot="'+s+'" aria-pressed="'+(state.slot===s)+'">'+s.replace(", "," · ")+'</button>'; }).join("") + '</div>' : '<p class="mode-note">Your order reaches '+state.loc.label+' in 10–30 minutes (max 30 mins) — no OTP needed to order.</p>')
-    + '</div>'
-    + '<div class="co-card"><h3>Bank &amp; wallet offers</h3><p class="mode-note" style="margin:0 0 12px">Extra savings with HDFC Bank &amp; ICICI Bank cards, Paytm &amp; PhonePe wallets — apply a coupon here in Order Summary, before you go Next to payment.</p><div id="coOffersBox">'+offersHTML()+'</div>'
-    + '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><input id="couponInput" type="text" placeholder="Enter coupon code — FRESH10 / FLAT100" aria-label="Coupon code" autocomplete="off" style="flex:1;min-width:180px;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font:inherit;text-transform:uppercase;background:#fff;color:var(--ink)"><button class="btn-green" type="button" data-apply-coupon style="min-height:46px">Apply coupon code</button></div>'
-    + (state.promo ? '<p class="mode-note" style="color:var(--green-dark);font-weight:800">'+state.promo+' applied — discount is included in Bill details below.</p>' : '<p class="mode-note">Tap Apply on an offer above, or type a code and tap Apply coupon code.</p>')
-    + '</div>'
-    + '<div class="co-card"><h3>Bill details</h3>'+coTotalsHTML()+'</div>'
-    + '<button class="co-next" type="button" data-conext="2">Next · Go to Address →</button>'
-    + '</section>';
-  /* ---- Section 2: Delivery address (listed below, opens on Next) ---- */
-  html += '<section class="co-section'+(unlocked < 2 ? " locked" : "")+'" id="coSec2" aria-label="Step 2, delivery address">'
-    + coSecHead(2, tr('step2'), unlocked >= 2, unlocked > 2);
-  if(unlocked >= 2){
-    html += '<div class="co-card"><h3>Deliver to</h3>'
+  if(step === 1){
+    /* ---- Step 1 screen: Order Summary ONLY — items, prices, bill ---- */
+    var ids = Object.keys(cart);
+    html += '<section class="co-section" id="coSec1" aria-label="Step 1, order summary">'
+      + coSecHead(1, tr('step1'))
+      + '<div class="co-card"><h3>Review your items · '+t.items+' items</h3>'
+      + (ids.length ? ids.map(function(id){ var pr=prodOf(id); return '<div class="cart-item"><img src="'+pr.img+'" alt=""><div><div class="ci-t">'+pr.brand+' '+pr.name+'</div><div class="ci-s">'+itemWt(id)+' · '+inr(itemPrice(id))+' each</div></div><div class="ci-r"><div class="ci-p">'+inr(itemPrice(id)*cart[id])+'</div><span data-control="'+id+'">'+controlHTML(pr, id)+'</span></div></div>'; }).join("") : '<div class="cart-empty">Your basket is empty.</div>')
+      + '<button class="btn-soft" type="button" data-goto="home" style="width:100%;min-height:44px;margin-top:10px">Forgot something? Add more items</button></div>'
+      + '<div class="co-card"><h3>Delivery</h3>'
+      + '<div class="seg" role="group" aria-label="Delivery speed"><button type="button" data-comode="quick" aria-pressed="'+(state.mode==="quick")+'">⚡ Quick · 10–30 mins</button><button type="button" data-comode="slot" aria-pressed="'+(state.mode==="slot")+'">Slot delivery</button></div>'
+      + '<p class="mode-note" style="margin-top:10px"><strong>Delivery area:</strong> only within 5 km of Jadupur · Kaliachak side, along NH-12. You can browse Yunido from anywhere in the world — orders are delivered only inside this 5 km area.</p>'
+      + (state.mode === "slot" ? '<div class="slots show">' + ["Today, 4–6 pm","Today, 6–8 pm","Tomorrow, 7–9 am","Tomorrow, 9–11 am"].map(function(sl){ return '<button class="slot" type="button" data-coslot="'+sl+'" aria-pressed="'+(state.slot===sl)+'">'+sl.replace(", "," · ")+'</button>'; }).join("") + '</div>' : '<p class="mode-note">Your order reaches '+state.loc.label+' in 10–30 minutes (max 30 mins) — no OTP needed to order.</p>')
+      + '</div>'
+      + '<div class="co-card"><h3>Bill details</h3>'+coTotalsHTML()+'</div>'
+      + '<button class="co-next" type="button" data-conext="2">Next</button>'
+      + '</section>';
+  } else if(step === 2){
+    /* ---- Step 2 screen: Delivery Address ONLY — saved address, unchanged ---- */
+    html += '<section class="co-section" id="coSec2" aria-label="Step 2, delivery address">'
+      + coSecHead(2, tr('step2'))
+      + '<div class="co-card"><h3>Deliver to</h3>'
       + addresses.map(function(a,i){
           return '<button class="radio-row" type="button" role="radio" aria-checked="'+(state.coAddr===i?'true':'false')+'" data-addr="'+i+'"><span class="rd"></span><span><span class="rr-t">'+a.label+' · '+a.name+'</span><br><span class="rr-s">'+a.line+' · '+a.phone+'</span></span></button>';
         }).join("")
@@ -1969,73 +2055,71 @@ function renderCheckout(){
       + '<div class="field"><label for="naLine">Address</label><textarea id="naLine" rows="2" placeholder="House, street, area, city, state"></textarea></div>'
       + '<div class="field"><label for="naPin">PIN code</label><input id="naPin" type="text" inputmode="numeric" placeholder="e.g. 732206"></div>'
       + '<button class="btn-soft" type="button" data-addaddr style="width:100%;min-height:46px">Save &amp; use this address</button></div>'
-      + '<button class="co-next" type="button" data-conext="3">Next · Go to Payment →</button>';
+      + '<div class="co-nav"><button class="back-b" type="button" data-coback="1">Back</button><button class="cta-btn" type="button" data-conext="3">Next</button></div>'
+      + '</section>';
   } else {
-    html += '<div class="co-locked-box">Your saved address stays the same — review your order above and tap <b>Next</b> to open this section.</div>';
-  }
-  html += '</section>';
-  /* ---- Section 3: Payment (listed below, opens on Next) ---- */
-  html += '<section class="co-section'+(unlocked < 3 ? " locked" : "")+'" id="coSec3" aria-label="Step 3, payment">'
-    + coSecHead(3, tr('step3'), unlocked >= 3, false);
-  if(unlocked >= 3){
-    var a2 = addresses[state.coAddr];
-    html += '<div class="save-banner">You saved '+inr(t.save + t.promoOff + t.spinOff)+' on this order</div>'
-      + '<div class="co-card"><h3>Review before payment</h3><div class="totals"><div class="row"><span>Items</span><span>'+t.items+'</span></div><div class="row"><span>Deliver to</span><span style="text-align:right;max-width:58%">'+a2.label+' · '+a2.line+'</span></div><div class="row"><span>Delivery</span><span>'+(state.mode==="quick" ? "Quick · 10–30 mins" : "Slot · " + state.slot)+'</span></div></div></div>'
+    /* ---- Step 3 screen: Payment ONLY — UPI & COD first, then Card / Net banking / Wallet,
+       plus Spin & Win, bank & wallet offers and coupon Apply ---- */
+    html += '<section class="co-section" id="coSec3" aria-label="Step 3, payment">'
+      + coSecHead(3, tr('step3'))
+      + '<div class="save-banner">You saved '+inr(t.save + t.promoOff + t.spinOff)+' on this order</div>'
       + '<div class="co-card"><h3>Payment options</h3>'
-      + [["UPI","GPay, PhonePe, Paytm & more"],["Cash on delivery","Pay cash / UPI at your door"],["Card","Credit & debit cards"],["Net banking","All major banks"],["Wallet","Yunido Wallet, Paytm, Mobikwik"]].map(function(m){
+      + [["UPI","GPay, PhonePe, Paytm & more"],["Cash on Delivery","Pay cash / UPI at your door"],["Card","Credit & debit cards"],["Net banking","All major banks"],["Wallet","Yunido Wallet, Paytm, Mobikwik"]].map(function(m){
           return '<button class="radio-row" type="button" role="radio" aria-checked="'+(state.pay===m[0]?'true':'false')+'" data-copay="'+m[0]+'"><span class="rd"></span><span><span class="rr-t">'+m[0]+'</span><br><span class="rr-s">'+m[1]+'</span></span></button>';
         }).join("")
       + '<p class="mode-note">Payment options appear only here at checkout — not in Profile. No OTP is asked for orders.</p></div>'
+      + '<div class="co-card"><h3>Bank &amp; wallet offers</h3><p class="mode-note" style="margin:0 0 12px">Extra savings with HDFC Bank &amp; ICICI Bank cards, Paytm &amp; PhonePe wallets — apply a coupon here at the Payment step.</p><div id="coOffersBox">'+offersHTML()+'</div>'
+      + '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><input id="couponInput" type="text" placeholder="Enter coupon code — FRESH10 / FLAT100" aria-label="Coupon code" autocomplete="off" style="flex:1;min-width:180px;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font:inherit;text-transform:uppercase;background:#fff;color:var(--ink)"><button class="btn-green" type="button" data-apply-coupon style="min-height:46px">Apply</button></div>'
+      + (state.promo ? '<p class="mode-note" style="color:var(--green-dark);font-weight:800">'+state.promo+' applied — discount is included in Bill details below.</p>' : '<p class="mode-note">Tap Apply on an offer above, or type a code and tap Apply.</p>')
+      + '</div>'
+      + '<div class="co-card"><h3>Spin &amp; Win — extra discount</h3><p class="mode-note" style="margin:0 0 12px">You made it to payment — spin once for an extra discount on this order. Your prize comes off the bill below straight away.</p><div class="spin-wrap" id="spinSection"><div class="wheel-box"><div class="wheel-pointer" aria-hidden="true"></div><div class="wheel" id="wheelCo" role="img" aria-label="Prize wheel with segments: 5% off, 10 rupees off, 10% off, try again, 20 rupees off, 5 rupees off"></div><div class="wheel-hub" aria-hidden="true">Y</div></div><button class="btn-green" type="button" data-spin-btn style="min-height:50px;padding:0 34px">Spin now</button><div class="spin-result" data-spin-result role="status"></div><div class="sheet-note" data-spin-sub>Spin to win offers · 1 spin left today</div><div class="sheet-note">Prizes shown are examples.</div></div></div>'
       + '<div class="co-card"><h3>Bill details</h3>'+coTotalsHTML()+'</div>'
-      + '<div class="co-card"><h3>Spin &amp; Win — extra discount</h3><p class="mode-note" style="margin:0 0 12px">You made it to payment — spin once for an extra discount on this order. Your prize comes off the bill below straight away.</p><div class="spin-wrap" id="spinSection"><div class="wheel-box"><div class="wheel-pointer" aria-hidden="true"></div><div class="wheel" id="wheelCo" role="img" aria-label="Prize wheel with segments: 5% off, 10 rupees off, 10% off, try again, 20 rupees off, 5 rupees off"></div><div class="wheel-hub" aria-hidden="true">Y</div></div><button class="btn-green" type="button" data-spin-btn style="min-height:50px;padding:0 34px">Spin now</button><div class="spin-result" data-spin-result role="status"></div><div class="sheet-note" data-spin-sub>Spin to win offers \u00b7 1 spin left today</div><div class="sheet-note">Prizes shown are examples.</div></div></div>'
-      + '<button class="co-next" type="button" data-placeorder>'+tr('placeOrder')+' · '+inr(t.grand)+'</button>';
-  } else {
-    html += '<div class="co-locked-box">UPI, Cash on Delivery and other payment options — plus <b>Spin &amp; Win for an extra discount on this order</b> — will appear here. Confirm your address above and tap <b>Next</b> to open this section.</div>';
+      + '<div class="co-nav"><button class="back-b" type="button" data-coback="2">Back</button><button class="cta-btn" type="button" data-placeorder>'+tr('placeOrder')+' · '+inr(t.grand)+'</button></div>'
+      + '<div class="sheet-note">Concept preview — no real payment is taken and nothing is delivered.</div>'
+      + '</section>';
   }
-  html += '</section>'
-    + '<div class="sheet-note">Concept preview — no real payment is taken and nothing is delivered.</div>';
   body.innerHTML = html;
   syncControls();
   if(window.__buildCheckoutWheel) window.__buildCheckoutWheel();
 }
 function scrollToCoSec(n){
-  setTimeout(function(){ var el = document.getElementById("coSec"+n); if(el) el.scrollIntoView({behavior:"smooth", block:"start"}); }, 60);
+  setTimeout(function(){ var v = document.getElementById("view-checkout"); if(v) v.scrollTo({top:0, behavior:"smooth"}); var el = document.getElementById("coSec"+n); if(el) el.scrollIntoView({behavior:"smooth", block:"start"}); }, 60);
 }
 document.getElementById("coBody").addEventListener("click", function(e){
   var ac = e.target.closest("[data-apply-coupon]");
   if(ac){
     var inp = document.getElementById("couponInput");
     var code = inp ? inp.value.trim().toUpperCase() : "";
-    if(!code){ toast("Type a coupon code first — try FRESH10 or FLAT100"); return; }
+    if(!code){ void 0; return; }
     var found = OFFERS.filter(function(x){ return x.code === code; })[0];
-    if(!found){ toast(code + " is not a valid coupon code"); return; }
+    if(!found){ void 0; return; }
     state.promo = code;
-    renderCart(); renderCheckout(); scrollToCoSec(1);
+    renderCart(); renderCheckout();
     var t2 = cartTotals();
-    if(found.test(t2)) toast(code + " applied — you saved " + inr(found.discount(t2)) + " on this order");
-    else toast(code + " applied — it will save once your order reaches " + (code === "FRESH10" ? "₹499" : "₹999"));
+    if(found.test(t2)) void 0;
+    else void 0;
     return;
   }
   var nx = e.target.closest("[data-conext]");
-  if(nx){ var target = parseInt(nx.getAttribute("data-conext"),10) || (state.coStep + 1); if(target > state.coStep) state.coStep = Math.min(3, target); renderCheckout(); scrollToCoSec(state.coStep); return; }
+  if(nx){ var target = parseInt(nx.getAttribute("data-conext"),10) || (state.coStep + 1); gotoCoStep(Math.max(state.coStep, Math.min(3, target))); return; }
   var bk = e.target.closest("[data-coback]");
-  if(bk){ return; }
+  if(bk){ gotoCoStep(parseInt(bk.getAttribute("data-coback"),10) || 1); return; }
   var ad = e.target.closest("[data-addr]");
-  if(ad){ state.coAddr = parseInt(ad.getAttribute("data-addr"),10); renderCheckout(); scrollToCoSec(2); return; }
+  if(ad){ state.coAddr = parseInt(ad.getAttribute("data-addr"),10); renderCheckout(); return; }
   var cm = e.target.closest("[data-comode]");
-  if(cm){ setMode(cm.getAttribute("data-comode")); renderCheckout(); scrollToCoSec(1); return; }
+  if(cm){ setMode(cm.getAttribute("data-comode")); renderCheckout(); return; }
   var cs = e.target.closest("[data-coslot]");
-  if(cs){ state.slot = cs.getAttribute("data-coslot"); renderCheckout(); scrollToCoSec(1); return; }
+  if(cs){ state.slot = cs.getAttribute("data-coslot"); renderCheckout(); return; }
   var cp = e.target.closest("[data-copay]");
-  if(cp){ state.pay = cp.getAttribute("data-copay"); renderCheckout(); scrollToCoSec(3); return; }
+  if(cp){ state.pay = cp.getAttribute("data-copay"); renderCheckout(); return; }
   var aa = e.target.closest("[data-addaddr]");
   if(aa){
     var name = document.getElementById("naName").value.trim(), phone = document.getElementById("naPhone").value.trim(),
         line = document.getElementById("naLine").value.trim(), pin = document.getElementById("naPin").value.trim();
-    if(!name || !line){ toast("Add at least a name and address line"); return; }
+    if(!name || !line){ void 0; return; }
     addresses.push({label:"Home " + addresses.length, line: line + (pin ? " " + pin : ""), name: name, phone: phone || "—"});
     state.coAddr = addresses.length - 1;
-    renderCheckout(); toast("Address saved and selected");
+    renderCheckout(); void 0;
     return;
   }
   var po = e.target.closest("[data-placeorder]");
@@ -2064,7 +2148,7 @@ function placeOrder(){
   if(etaEl) etaEl.textContent = state.mode === "quick" ? ("Arriving in 30 minutes · by " + etaTime + " · Delivery in 10–30 mins") : ("Arriving " + state.slot + " · at " + a.label);
   document.getElementById("placedText").textContent = "Order #" + order.id + " · " + items.length + " items · " + inr(order.total) + " · Paid via " + state.pay + " · " + (state.mode === "quick" ? "arriving in 30 minutes (by " + etaTime + ")" : "arriving " + state.slot) + " at " + a.label + ", " + state.loc.label + ". No OTP was needed for this order.";
   showView("placed");
-  toast("Order successful — arriving in 30 minutes");
+  void 0;
 }
 </script>
 <script>
@@ -2179,7 +2263,7 @@ document.addEventListener("click", function(e){
       if(res2) res2.textContent = spinState.lastResult;
     }
     renderSpinSub();
-    toast(spinState.lastResult);
+    void 0;
   }, 4600);
 });
 function renderRewards(){
@@ -2193,7 +2277,7 @@ document.addEventListener("click", function(e){
   var sl = e.target.closest("[data-spinlink]");
   if(sl){
     closeSheets();
-    toast("Spin & Win lives in Checkout — add items, tap Next through Address to Payment to spin for an extra discount.");
+    void 0;
   }
 });
 
@@ -2272,7 +2356,7 @@ var profileNotifBtn=document.getElementById("profileNotifBtn"); if(profileNotifB
     var dark=document.documentElement.getAttribute("data-theme")!=="dark";
     if(dark) document.documentElement.setAttribute("data-theme","dark"); else document.documentElement.removeAttribute("data-theme");
     sw.setAttribute("aria-pressed",dark?"true":"false"); if(lbl) lbl.textContent=dark?"Dark mode is on · switch the whole app":"Light mode is on · switch the whole app";
-    toast(dark?"Dark mode on":"Light mode on");
+    void 0;
   });
 })();
 /* ===== Login with mobile / email (session demo OTP) ===== */
@@ -2287,8 +2371,8 @@ var profileNotifBtn=document.getElementById("profileNotifBtn"); if(profileNotifB
   var send=document.getElementById("sendLoginOtp");
   if(send) send.addEventListener("click",function(){
     var v=id.value.trim();
-    if(mode==="mobile"&&!/^\d{10}$/.test(v)){ toast("Enter a valid 10-digit mobile number"); return; }
-    if(mode==="email"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ toast("Enter a valid email address"); return; }
+    if(mode==="mobile"&&!/^\d{10}$/.test(v)){ void 0; return; }
+    if(mode==="email"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ void 0; return; }
     code=String(100000+Math.floor(Math.random()*900000));
     document.getElementById("loginOtpBox").style.display="";
     document.getElementById("loginOtpHint").innerHTML="Demo OTP (no real SMS/email sent): <b>"+code+"</b> for "+v;
@@ -2296,11 +2380,11 @@ var profileNotifBtn=document.getElementById("profileNotifBtn"); if(profileNotifB
   var ver=document.getElementById("verifyLoginOtp");
   if(ver) ver.addEventListener("click",function(){
     var v=document.getElementById("loginOtpInput").value.trim();
-    if(v!==code){ toast("That OTP does not match"); return; }
+    if(v!==code){ void 0; return; }
     var who=id.value.trim();
     var pn=document.getElementById("profileName"); if(pn) pn.textContent=who;
     var av=document.getElementById("profileAvatar"); if(av) av.textContent=who.charAt(0).toUpperCase();
-    closeSheets(); toast("Logged in with "+(mode==="mobile"?"mobile":"email")); pushNotif("Login successful","You logged in with "+who+".","Now");
+    closeSheets(); void 0; pushNotif("Login successful","You logged in with "+who+".","Now");
   });
 })();
 /* ===== Admin panel ===== */
@@ -2308,24 +2392,24 @@ var profileNotifBtn=document.getElementById("profileNotifBtn"); if(profileNotifB
   var btn=document.getElementById("adminBtn"); if(btn) btn.addEventListener("click",function(){ openSheet("adminSheet"); });
   function bindAdmin(id,key,fn){ var el=document.getElementById(id); if(!el) return; el.addEventListener("click",function(){ var on=el.getAttribute("aria-pressed")!=="true"; el.setAttribute("aria-pressed",on?"true":"false"); adminSettings[key]=on; fn(on); renderNotifs(); }); }
   bindAdmin("adminOrderingSwitch","ordering",function(on){
-    toast(on?"Admin: ordering open":"Admin: ordering paused — checkout is blocked");
+    void 0;
   });
-  bindAdmin("adminNotifSwitch","notif",function(on){ toast(on?"Admin: notifications on":"Admin: notifications off"); });
-  bindAdmin("adminSpinSwitch","spin",function(on){ var s=document.querySelector("[data-spin-btn]"); if(s) s.disabled=!on; toast(on?"Admin: Spin & Win on (in Checkout)":"Admin: Spin & Win off"); });
+  bindAdmin("adminNotifSwitch","notif",function(on){ void 0; });
+  bindAdmin("adminSpinSwitch","spin",function(on){ var s=document.querySelector("[data-spin-btn]"); if(s) s.disabled=!on; void 0; });
   var apply=document.getElementById("adminApplyBanner");
   if(apply) apply.addEventListener("click",function(){
     var eta=document.getElementById("adminEta").value.trim();
     if(eta){ document.querySelector(".h-title").textContent="Delivery in "+eta; }
-    toast("Admin changes applied instantly"); pushNotif("Store update","Delivery promise is now "+eta+" in Jadupur.");
+    void 0; pushNotif("Store update","Delivery promise is now "+eta+" in Jadupur.");
   });
   var sendN=document.getElementById("adminSendNotif");
   if(sendN) sendN.addEventListener("click",function(){
     var t=document.getElementById("adminNotifTitle").value.trim(), d=document.getElementById("adminNotifBody").value.trim();
-    if(!t){ toast("Add a notification title first"); return; }
-    pushNotif(t,d||""); closeSheets(); openSheet("notifSheet"); toast("Notification published — it is live in Notifications now");
+    if(!t){ void 0; return; }
+    pushNotif(t,d||""); closeSheets(); openSheet("notifSheet"); void 0;
   });
   var co=document.getElementById("toCheckoutBtn");
-  if(co) co.addEventListener("click",function(e){ if(!adminSettings.ordering){ e.stopImmediatePropagation(); e.preventDefault(); toast("Ordering is paused by admin right now"); } },true);
+  if(co) co.addEventListener("click",function(e){ if(!adminSettings.ordering){ e.stopImmediatePropagation(); e.preventDefault(); void 0; } },true);
 })();
 /* ===== Bill / invoice ===== */
 function billData(o){
@@ -2376,13 +2460,13 @@ setInterval(function(){ if(state.lastOrder&&!state.lastOrder._notified){ state.l
     input.setAttribute("placeholder", t('searchWord') + " “" + hints[hi] + "”");
   }, 2600);
   var mic = document.getElementById("micBtn");
-  if(mic) mic.addEventListener("click", function(){ toast("Voice search: say a product name — try “tomato” or “chanachur”"); if(input) input.focus(); });
+  if(mic) mic.addEventListener("click", function(){ void 0; if(input) input.focus(); });
 })();
 </script>
 <script>
 /* ===== Full-screen pages for Profile options + language + Rate Us =====
    Every Profile row opens a real page inside the phone frame (view-page,
-   slides in from the right, back arrow top-left). No menu-option toasts. */
+   slides in from the right, back arrow top-left). */
 var PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.yunido.app";
 var userRating = 0;
 function pageRow(title, sub, right){
@@ -2485,9 +2569,9 @@ document.addEventListener("click", function(e){
   var rsub = e.target.closest("[data-rate-submit]");
   if(rsub){
     var fb2 = document.getElementById("rateFeedback"); window.__rateFb = fb2 ? fb2.value : "";
-    if(!userRating){ toast("Tap a star first to rate Yunido"); return; }
+    if(!userRating){ void 0; return; }
     var done = document.getElementById("rateDone"); if(done) done.textContent = "Thanks! You rated Yunido " + userRating + " star" + (userRating===1?"":"s") + " — opening the Play Store…";
-    toast("Thanks for rating Yunido " + userRating + " stars");
+    void 0;
     window.open(PLAY_STORE_URL, "_blank");
     return;
   }
@@ -2497,17 +2581,17 @@ document.addEventListener("click", function(e){
   if(e.target.closest("[data-ep-save]")){
     var n = document.getElementById("pgName").value.trim();
     if(n){ document.getElementById("profileName").textContent = n; document.getElementById("profileAvatar").textContent = n.charAt(0).toUpperCase(); }
-    toast("Profile updated"); showView("profile"); return;
+    void 0; showView("profile"); return;
   }
   if(e.target.closest("[data-logout-anyway]")){
     var pn = document.getElementById("profileName"); if(pn) pn.textContent = "Guest";
     var av = document.getElementById("profileAvatar"); if(av) av.textContent = "G";
-    showView("profile"); toast("Logged out — you are browsing as Guest again."); return;
+    showView("profile"); void 0; return;
   }
 });
 function copyText(txt, msg){
-  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ toast(msg); }, function(){ toast(msg); }); }
-  else toast(msg);
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ void 0; }, function(){ void 0; }); }
+  else void 0;
 }
 /* Rebind rows that used to open sheets / dialogs so they open pages instead */
 function rebindToPage(id, key){
@@ -2527,7 +2611,7 @@ function setLang(code){
   applyLang();
   var lc = document.getElementById("langCurrent"); if(lc) lc.textContent = LANG_NAMES[code];
   if(state.view === "page") openPage("language");
-  toast("Language is set to " + LANG_NAMES[code]);
+  void 0;
 }
 function setText(el, txt){ if(el) el.textContent = txt; }
 function setSub(sel, txt){ var el = document.querySelector(sel); if(el) el.textContent = txt; }
@@ -2562,7 +2646,6 @@ function applyLang(){
   setText(document.getElementById("snack-h"), t('snackH')); setSub('[aria-labelledby="snack-h"] .sub', t('snackSub'));
   setText(document.getElementById("excl-h"), t('exclH')); setSub('[aria-labelledby="excl-h"] .sub', t('exclSub'));
   setText(document.getElementById("brand-h"), t('brandH'));
-  var bbc = document.querySelector(".basket-bar .bb-cta"); if(bbc) bbc.textContent = t('viewCart');
   setText(document.getElementById("orders-h"), t('ordersH')); setSub('[aria-labelledby="orders-h"] .sub', t('ordersSub'));
   setText(document.getElementById("tabOngoing"), t('ongoing')); setText(document.getElementById("tabCompleted"), t('completed'));
   setText(document.getElementById("allcat-h"), t('catPageH'));
